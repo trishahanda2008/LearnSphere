@@ -1,7 +1,0 @@
-# Core (required) — this is all you need for the offline demo
-fastapi>=0.110
-uvicorn[standard]>=0.29
-
-# Optional — only if you want real LLM answers instead of offline tutor.
-# Set GROQ_API_KEY in your environment, then uncomment:
-# groq>=0.29.0
