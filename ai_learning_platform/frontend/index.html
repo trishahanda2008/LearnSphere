@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnSphere · AI Learning Platform</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◎</span>
+      <div>
+        <h1>LearnSphere</h1>
+        <p class="tag">AI-Powered Learning · Problem Statement 8</p>
+      </div>
+    </div>
+    <div class="user-pill">
+      <label for="user">Learner</label>
+      <input id="user" value="student1" spellcheck="false" />
+      <span id="mode-badge" class="badge">offline</span>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="tutor">🎓 AI Tutor</button>
+    <button class="tab" data-tab="assess">📝 Skill Assessment</button>
+    <button class="tab" data-tab="career">🧭 Career Guidance</button>
+    <button class="tab" data-tab="placement">💼 Placement Prep</button>
+    <button class="tab" data-tab="progress">📈 My Progress</button>
+  </nav>
+
+  <main>
+    <!-- ============ AI TUTOR (with voice) ============ -->
+    <section id="tutor" class="panel active">
+      <div class="panel-head">
+        <h2>AI Tutor</h2>
+        <p>Ask any study question by typing or speaking. The tutor replies in text and voice.</p>
+      </div>
+
+      <div class="voice-orb-wrap">
+        <div id="orb" class="orb idle" title="Voice status"></div>
+        <span id="voice-status" class="voice-status">Tap the mic to speak</span>
+      </div>
+
+      <div id="chat" class="chat"></div>
+
+      <div class="composer">
+        <button id="mic-btn" class="mic" title="Speak">🎤</button>
+        <input id="chat-input" placeholder="Ask e.g. 'What is a loop?'" />
+        <button id="send-btn" class="primary">Send</button>
+        <label class="speak-toggle"><input type="checkbox" id="speak-reply" checked /> Speak replies</label>
+      </div>
+    </section>
+
+    <!-- ============ SKILL ASSESSMENT ============ -->
+    <section id="assess" class="panel">
+      <div class="panel-head">
+        <h2>Skill Assessment</h2>
+        <p>Take a short quiz. Get a score, a strength band, and your weak areas.</p>
+      </div>
+      <div class="row">
+        <select id="quiz-topic"></select>
+        <button id="quiz-start" class="primary">Start Quiz</button>
+      </div>
+      <div id="quiz-area"></div>
+      <div id="quiz-result"></div>
+    </section>
+
+    <!-- ============ CAREER GUIDANCE ============ -->
+    <section id="career" class="panel">
+      <div class="panel-head">
+        <h2>Career Guidance</h2>
+        <p>Pick your strengths (auto-filled from your last quiz) to get matched career paths.</p>
+      </div>
+      <div id="strength-chips" class="chips"></div>
+      <button id="career-go" class="primary">Recommend Careers</button>
+      <div id="career-result" class="cards"></div>
+    </section>
+
+    <!-- ============ PLACEMENT PREP ============ -->
+    <section id="placement" class="panel">
+      <div class="panel-head">
+        <h2>Placement Preparation</h2>
+        <p>Practice interview questions. Speak your answer, then reveal the model pointer.</p>
+      </div>
+      <div class="row">
+        <select id="role-select"></select>
+        <button id="role-start" class="primary">Start Practice</button>
+      </div>
+      <div id="interview-area"></div>
+    </section>
+
+    <!-- ============ PROGRESS ============ -->
+    <section id="progress" class="panel">
+      <div class="panel-head">
+        <h2>My Progress</h2>
+        <p>Personalized activity log and recommended next topics.</p>
+      </div>
+      <button id="progress-refresh" class="primary">Refresh</button>
+      <div id="progress-area"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Runs 100% offline · Voice via your browser · Add a Groq key for full LLM answers (see README)
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
